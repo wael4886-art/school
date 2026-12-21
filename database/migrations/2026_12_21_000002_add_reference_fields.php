@@ -1,0 +1,3 @@
+﻿<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up():void { Schema::table('students',function(Blueprint $t){$t->string('student_number')->nullable()->unique()->after('name');}); Schema::table('transactions',function(Blueprint $t){$t->string('payment_method')->nullable();$t->string('receipt_code')->nullable()->unique();}); } public function down():void {Schema::table('transactions',function(Blueprint $t){$t->dropUnique(['receipt_code']);$t->dropColumn(['payment_method','receipt_code']);});Schema::table('students',function(Blueprint $t){$t->dropUnique(['student_number']);$t->dropColumn('student_number');});} };

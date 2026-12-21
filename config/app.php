@@ -1,0 +1,2 @@
+<?php
+return ['name'=>env('APP_NAME','مدرستي المالية'),'env'=>env('APP_ENV','production'),'debug'=>(bool)env('APP_DEBUG',false),'url'=>env('APP_URL','http://localhost'),'timezone'=>'Africa/Tripoli','locale'=>env('APP_LOCALE','ar'),'fallback_locale'=>env('APP_FALLBACK_LOCALE','ar'),'faker_locale'=>'ar_SA','key'=>env('APP_KEY'),'cipher'=>'AES-256-CBC','previous_keys'=>array_filter(explode(',',(string)env('APP_PREVIOUS_KEYS',''))),'maintenance'=>['driver'=>'file','store'=>'database']];

@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title','طلبات الحسابات | مدرستي')
+@section('content')
+<div class="admin-page"><header class="admin-head"><div><span class="eyebrow">إدارة النظام</span><h1>طلبات إنشاء الحسابات</h1><p>الحسابات لا تقدر تدخل للنظام إلا بعد الموافقة.</p></div><a class="logout-btn" href="{{ route('dashboard') }}">العودة للنظام</a></header>@if(session('status'))<div class="flash-success">{{ session('status') }}</div>@endif<div class="admin-card">@forelse($requests as $user)<div class="registration-row"><div><strong>{{ $user->name }}</strong><span>{{ $user->email }}</span><small>تاريخ الطلب: {{ $user->created_at->format('Y-m-d H:i') }}</small></div><div class="registration-actions"><form method="post" action="{{ route('admin.registrations.approve',$user) }}">@csrf<button class="primary">موافقة</button></form><form method="post" action="{{ route('admin.registrations.reject',$user) }}">@csrf<button class="logout-btn">رفض</button></form></div></div>@empty<div class="empty-state">ما فيه طلبات معلقة حالياً.</div>@endforelse</div></div>
+@endsection
